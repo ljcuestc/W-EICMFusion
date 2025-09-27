@@ -1,0 +1,25 @@
+model:
+  target: models.models.WEICMFusion
+  params:
+    in_channels: 1
+    out_channels: 1
+    num_features: 32
+
+    patch_size: 16
+    dropout: 0.1
+    bias: false
+  pretrained:
+train:
+  accumulation_steps: 8
+  epochs: 150
+  optimizer:
+    target: torch.optim.Adam
+    params:
+      lr: 1.e-4
+
+dataset:
+  ratio: [0.8, 0.2]
+  batch_size: 4
+  shuffle: true
+  url:
+    LLVIP: /root/autodl-tmp/data/traindata/LLVIP
